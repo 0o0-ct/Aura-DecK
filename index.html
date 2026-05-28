@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="aurora">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura_Deck</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-aura"></div>
+    <div class="bg-aura bg-aura-2"></div>
+    <svg class="grain-layer" xmlns="http://www.w3.org/2000/svg">
+        <filter id="grainy">
+            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0"/>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#grainy)"/>
+    </svg>
+
+    <aside class="theme-panel glass">
+        <h3>Tema</h3>
+        <div class="theme-grid">
+            <button class="theme-chip" data-set="aurora" style="--c1:#7c5cff;--c2:#22d3ee" title="Aurora"></button>
+            <button class="theme-chip" data-set="sunset" style="--c1:#ff6a3d;--c2:#ff2d87" title="Sunset"></button>
+            <button class="theme-chip" data-set="neon" style="--c1:#00ffd1;--c2:#ff00e1" title="Neon"></button>
+            <button class="theme-chip" data-set="ocean" style="--c1:#0ea5e9;--c2:#14b8a6" title="Ocean"></button>
+            <button class="theme-chip" data-set="forest" style="--c1:#22c55e;--c2:#84cc16" title="Forest"></button>
+            <button class="theme-chip" data-set="mono" style="--c1:#cbd5e1;--c2:#475569" title="Mono"></button>
+            <button class="theme-chip" data-set="rose" style="--c1:#fb7185;--c2:#f472b6" title="Rose"></button>
+            <button class="theme-chip" data-set="amber" style="--c1:#f59e0b;--c2:#ef4444" title="Amber"></button>
+        </div>
+        <h3>Modo</h3>
+        <div class="row">
+            <button class="mini-btn" id="modeDark">Dark</button>
+            <button class="mini-btn" id="modeLight">Light</button>
+        </div>
+        <h3>Grano</h3>
+        <input type="range" id="grainRange" min="0" max="100" value="55">
+        <h3>Auto color portada</h3>
+        <div class="row">
+            <button class="mini-btn" id="autoOn">ON</button>
+            <button class="mini-btn" id="autoOff">OFF</button>
+        </div>
+    </aside>
+
+    <aside class="playlist-panel glass" id="playlistPanel">
+        <div class="playlist-header">
+            <h3>Playlist</h3>
+            <button class="playlist-upload-btn" id="playlistUploadBtn" title="Subir canciones">+</button>
+            <input type="file" id="playlistFileInput" accept="audio/*" multiple hidden>
+        </div>
+        <ul class="playlist-list" id="playlistList"></ul>
+    </aside>
+
+    <main class="stage">
+        <div class="turntable-container">
+            <div class="turntable glass">
+                <div class="turntable-body">
+                    <div class="brand">AURA / DECK</div>
+
+                    <button class="power-button" id="powerBtn" title="Power">
+                        <span class="led"></span>
+                    </button>
+
+                    <div class="platter">
+                        <div class="vinyl" id="vinyl">
+                            <div class="vinyl-grooves"></div>
+                            <div class="vinyl-shine"></div>
+                            <div class="label" id="albumLabel">
+                                <span class="label-text" id="labelText">AURA</span>
+                            </div>
+                            <div class="spindle"></div>
+                        </div>
+                    </div>
+
+                    <div class="tonearm-system" id="tonearmAssembly">
+                        <div class="tonearm-3d">
+                            <div class="tonearm-rotator" id="tonearmRotator">
+
+                                <div class="pivot-mechanism">
+                                    <div class="led-ring"></div>
+                                    <div class="pivot-core" id="tonearmPivotCore"></div>
+                                </div>
+
+                                <div class="arm-tube"></div>
+
+                                <div class="headshell-cartridge tonearm-grab">
+                                    <div class="cartridge-body">
+                                        <div class="screw screw-tl"></div>
+                                        <div class="screw screw-tr"></div>
+                                        <div class="signal-wires">
+                                            <div class="wire"></div>
+                                            <div class="wire"></div>
+                                            <div class="wire"></div>
+                                            <div class="wire"></div>
+                                        </div>
+                                    </div>
+                                    <div class="stylus" id="stylus"></div>
+                                </div>
+
+                                <div class="adjustment-scales">
+                                    <div class="scale-title">VTA</div>
+                                    <div class="scale-mark">5</div>
+                                    <div class="scale-mark">0</div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="knob" id="volumeKnob" title="Volumen (arrastra)">
+                        <div class="knob-indicator"></div>
+                        <span class="knob-label">VOL</span>
+                    </div>
+
+                    <div class="pitch-slider-container" title="Pitch (arrastra)">
+                        <div class="pitch-track">
+                            <div class="pitch-handle" id="pitchHandle"></div>
+                        </div>
+                        <span class="pitch-label">PITCH</span>
+                    </div>
+
+                    <div class="display glass-inset">
+                        <div class="display-line"><span id="trackTitle">— sin pista —</span></div>
+                        <div class="display-line small">
+                            <span id="trackTime">00:00 / 00:00</span>
+                            <span id="pitchValue">0.0%</span>
+                        </div>
+                        <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls glass">
+                <button class="ctrl-btn" id="prevBtn" title="Anterior">⏮</button>
+                <button class="ctrl-btn big" id="playPauseBtn" title="Play / Pause">▶</button>
+                <button class="ctrl-btn" id="nextBtn" title="Siguiente">⏭</button>
+                <button class="ctrl-btn" id="stopBtn" title="Stop">⏹</button>
+                <label class="ctrl-btn upload" title="Cargar audio + portada">
+                    ⤴
+                    <input type="file" id="audioUpload" accept="audio/*,image/*" multiple hidden>
+                </label>
+                <button class="ctrl-btn" id="ejectBtn" title="Eject">⏏</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/color-thief/2.3.0/color-thief.umd.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jsmediatags/3.9.5/jsmediatags.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
